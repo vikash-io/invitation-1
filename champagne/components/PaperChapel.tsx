@@ -1,4 +1,4 @@
-import { useWedding } from "./lib/wedding";
+import { useWedding } from "../lib/wedding";
 import s from "./PaperChapel.module.css";
 
 // The crest and envelope use the same engraved leaf pattern as the book.

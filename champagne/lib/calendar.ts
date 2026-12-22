@@ -1,4 +1,10 @@
-import type { EventItem } from "@/lib/invitation";
+type EventItem = {
+  id: string;
+  title: string;
+  venue: string;
+  event_date: string;
+  start_time: string;
+};
 
 function escapeText(value: string) {
   return value
@@ -38,7 +44,7 @@ export function downloadCalendar(
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//celebratenow//Wedding//EN",
+    "PRODID:-//Champagne//Wedding//EN",
   ];
   for (const event of events) {
     const day = event.event_date.replaceAll("-", "");

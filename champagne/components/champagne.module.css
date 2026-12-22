@@ -1,3 +1,5 @@
+@import "@fontsource-variable/dm-sans/index.css";
+@import "@fontsource-variable/cormorant-garamond/index.css";
 @import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 @import "@fontsource/noto-serif-tamil/tamil-400.css";
 
@@ -21,10 +23,17 @@
   background: var(--ivory);
   font: 400 16px/1.55 var(--sans);
 }
-:global(body):has(.page) { background: #f8f5ef; }
+:global(body):has(.page) { margin: 0; background: #f8f5ef; }
 :global(html):has(.page dialog[open]) { overflow: hidden; }
-.page + :global(.invitation-credit) { background: #2b2823; border-color: #48423b; }
-.page + :global(.invitation-credit) a { color: #e8ded0; }
+:where(.page, .page *, .page *::before, .page *::after) { box-sizing: border-box; border: 0 solid; }
+:where(.page) :where(h1, h2, h3, h4, p, dl, dt, dd, blockquote, figure) { margin: 0; padding: 0; }
+:where(.page) :where(h1, h2, h3, h4) { font-size: inherit; font-weight: inherit; }
+:where(.page) button { padding: 0; border: none; color: inherit; font: inherit; background: none; }
+:where(.page) a { color: inherit; text-decoration: none; }
+:where(.page) :where(img, svg) { display: block; vertical-align: middle; }
+:where(.page) img { max-width: 100%; height: auto; }
+:where(.page) :where(dialog, progress) { padding: 0; }
+:where(.page) [hidden] { display: none !important; }
 .page ::selection { background: var(--linen); color: var(--ink); }
 .page button { cursor: pointer; }
 .page svg { stroke-width: 1.45; flex: none; }
@@ -245,7 +254,7 @@
 .verse cite { margin-top: 30px; }
 .families { grid-template-columns: minmax(0, 500px) minmax(0, 630px); }
 .relatives { text-align: left; }
-.relatives h2, .events h2, .closing h2, .book :global(#rsvp .guest-reply > h3) {
+.relatives h2, .events h2, .closing h2 {
   font: 400 clamp(48px, 5.1vw, 86px)/1.07 var(--serif);
   letter-spacing: -.045em;
 }
@@ -345,37 +354,12 @@
 .closing > a { margin-top: 50px; color: var(--linen); }
 .closing i { color: var(--gold); }
 .book :global(#rsvp) { padding: clamp(66px, 7vw, 120px) var(--gutter); }
-.book :global(#rsvp .guest-reply) { scroll-margin-top: calc(var(--bar) + 22px); }
-.book :global(#rsvp .guest-reply > h3),
-.book :global(#rsvp .guest-reply > p) { color: var(--ink); }
-.book :global(#rsvp .letter),
-.book :global(#rsvp .petals),
-.book :global(#rsvp .keepsake-reply > .landscape) { display: none; }
-.book :global(#rsvp form),
-.book :global(#rsvp .keepsake-reply) {
-  background: none;
-  box-shadow: none;
-  border-radius: 0;
-  outline: 0;
-  padding: 14px 0;
-}
-.book :global(#rsvp .step-label) {
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-  font-weight: 500;
-}
-.book :global(#rsvp .guest-reply) :is(input,textarea,button,:global(.choices span),:global(.stepper)) { border-radius: 2px; }
-.book :global(#rsvp .guest-reply .choices span) { font-size: 15px; color: var(--ink); }
-.book :global(#rsvp .guest-reply .send-reply),
-.book :global(#rsvp .stepper button) { justify-content: center; }
-.book :global(#rsvp .guest-reply .send-reply:hover) { background: #554733; }
-.book :global(#rsvp .guest-reply input:checked + span) { box-shadow: none; border-color: var(--brass); }
 .book .label:lang(ta),
 .dateline:lang(ta),
 .open:lang(ta) { letter-spacing: 0; text-indent: 0; font-weight: 400; }
 .book .label:lang(ta) { font-size: 14px; }
 .book :is(h2,h3,p,em):lang(ta) { line-height: 1.65; font-style: normal; font-weight: 400; letter-spacing: 0; }
-.book h2:not(.label):lang(ta), .book :global(#rsvp .guest-reply > h3):lang(ta) { font-size: clamp(23px, 2.9vw, 46px); }
+.book h2:not(.label):lang(ta) { font-size: clamp(23px, 2.9vw, 46px); }
 .book h3:lang(ta), .verse p:lang(ta) { font-size: clamp(20px, 2.4vw, 38px); }
 .hosts:lang(ta), .names em:lang(ta), .places h4:lang(ta) { font-size: clamp(16px, 1.4vw, 23px); line-height: 1.8; }
 .dateline:lang(ta), .open:lang(ta), .request:lang(ta) { font-size: 13px; }

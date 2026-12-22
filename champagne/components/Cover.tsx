@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown } from "lucide-react";
-import seal from "../seal.webp";
+import seal from "../assets/seal.webp";
 import { useWedding } from "../lib/wedding";
 import { followScroll } from "../lib/useScrollTimeline";
 import { poseChapel } from "../lib/paperFold";
-import { Foil, PaperChapel } from "../PaperChapel";
+import { Foil, PaperChapel } from "./PaperChapel";
 import s from "./champagne.module.css";
 import art from "./cover.module.css";
 

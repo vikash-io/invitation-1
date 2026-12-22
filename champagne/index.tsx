@@ -1,21 +1,22 @@
-import { useEffect, useRef, useState } from "react";
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CalendarPlus, ChevronDown, Pause, Play, Route, X } from "lucide-react";
-import type { EventItem } from "@/lib/invitation";
-import type { Invitation } from "./content/types";
-import { blank } from "@/lib/invitation";
+import type { Invitation } from "./types";
 import { downloadCalendar } from "./lib/calendar";
 import { useTour } from "./lib/useTour";
 import { useWedding, WeddingContext } from "./lib/wedding";
-import { Music } from "./Music";
-import Reply from "./Reply";
-import { ChampagneOpening, ChampagneEvents, ChampagneClosing } from "./champagne/Champagne";
-import ivory from "./champagne/champagne.module.css";
+import { Music } from "./components/Music";
+import { ChampagneOpening, ChampagneEvents, ChampagneClosing } from "./components/Champagne";
+import ivory from "./components/champagne.module.css";
 
-type Props = {
+export type { Invitation } from "./types";
+
+export type ChampagneThemeProps = {
   draft: Invitation;
   couple: string;
   family: string;
-  replies: { slug: string; events: EventItem[] } | null;
+  rsvp?: ReactNode;
 };
 
 function dateLabel(day: string, weekday = false, tamil = false) {
@@ -37,7 +38,7 @@ function dateLabel(day: string, weekday = false, tamil = false) {
   );
 }
 
-function CalendarDownload({ draft: d, className }: { draft: Invitation; className: string }) {
+function CalendarDownload({ draft: d }: { draft: Invitation }) {
   const { church, ceremonyTitle, t } = useWedding();
   function save() {
     downloadCalendar("", d.shortNames.join(" & "), [
@@ -52,7 +53,7 @@ function CalendarDownload({ draft: d, className }: { draft: Invitation; classNam
     ]);
   }
   return (
-    <button type="button" className={className} onClick={save}>
+    <button type="button" onClick={save}>
       <CalendarPlus size={16} />
       {t("Add to calendar", "நாட்காட்டியில் சேர்")}
     </button>
@@ -66,13 +67,13 @@ function RouteLink({ draft: d }: { draft: Invitation }) {
     origin: [d.ceremony.name[0], d.ceremony.address[0]].join(", "),
     destination: [d.reception.name[0], d.reception.address[0]].join(", "),
   });
-  return <a href={"https://www.google.com/maps/dir/?" + route} className="btn ghost"
+  return <a href={"https://www.google.com/maps/dir/?" + route}
     target="_blank" rel="noopener noreferrer">
     <Route size={16} /> {t("Directions", "வழி")}
   </a>;
 }
 
-export default function Personal({ draft: d, couple, family, replies }: Props) {
+export default function ChampagneTheme({ draft: d, couple, family, rsvp }: ChampagneThemeProps) {
   const [tamil, toggle] = useState(false);
   const [menu, show] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -122,7 +123,7 @@ export default function Personal({ draft: d, couple, family, replies }: Props) {
     ["verse", t("Bible verse", "வேத வசனம்")],
     ["families", t("Our families", "குடும்பங்கள்")],
     ["celebration", t("Time & venues", "நேரம் மற்றும் இடங்கள்")],
-    ...(replies ? [["rsvp", t("RSVP", "வருகை")]] : []),
+    ...(rsvp ? [["rsvp", t("RSVP", "வருகை")]] : []),
     ["blessing", t("With love", "அன்புடன்")],
   ];
 
@@ -164,10 +165,10 @@ export default function Personal({ draft: d, couple, family, replies }: Props) {
       resize.disconnect();
       window.removeEventListener("scroll", progress);
     };
-  }, [replies]);
+  }, [rsvp]);
 
   return (
-    <main className={"guest-site " + ivory.page} data-champagne data-concise ref={root} lang={tamil ? "ta" : "en"}>
+    <main className={ivory.page} data-champagne ref={root} lang={tamil ? "ta" : "en"}>
       <progress
         className={ivory.progress}
         max="1"
@@ -243,32 +244,10 @@ export default function Personal({ draft: d, couple, family, replies }: Props) {
         <WeddingContext.Provider value={wedding}>
           <ChampagneOpening draft={d} couple={couple} family={family} />
           <ChampagneEvents
-            calendar={<CalendarDownload draft={d} className="btn ghost" />}
+            calendar={<CalendarDownload draft={d} />}
             route={<RouteLink draft={d} />}
           />
-          {replies && (
-            <section className="rw-chapter" id="rsvp" data-section="rsvp">
-              <Reply
-                draft={{
-                  ...blank(),
-                  partner_one: wedding.partnerOne,
-                  partner_two: wedding.partnerTwo,
-                  theme: "rosewater",
-                  city: wedding.placeName,
-                  event_date: day,
-                  venue: church.name,
-                  slug: replies.slug,
-                  rsvp: "",
-                  events: replies.events.map(event => ({
-                    ...event,
-                    title: event.title === "Holy Matrimony" ? ceremonyTitle
-                      : event.title === "Reception" ? receptionTitle : event.title,
-                  })),
-                }}
-                tamil={tamil}
-              />
-            </section>
-          )}
+          {rsvp && <section id="rsvp" data-section="rsvp">{rsvp}</section>}
           <ChampagneClosing />
         </WeddingContext.Provider>
       </article>

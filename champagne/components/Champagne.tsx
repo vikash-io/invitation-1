@@ -9,13 +9,13 @@ import {
   Play,
   X,
 } from "lucide-react";
-import type { Invitation } from "@/invitation/content/types";
+import type { Invitation } from "../types";
 import { useWedding } from "../lib/wedding";
-import { ClosingActions } from "../components/ClosingScene";
-import Countdown from "../components/Countdown";
+import { ClosingActions } from "./ClosingScene";
+import Countdown from "./Countdown";
 import { Cover } from "./Cover";
-import sunset from "./sunset.webp";
-import mobile from "./sunset-mobile.webp";
+import sunset from "../assets/sunset.webp";
+import mobile from "../assets/sunset-mobile.webp";
 import s from "./champagne.module.css";
 
 function InvitationText({ draft }: { draft: Invitation }) {
