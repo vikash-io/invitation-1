@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "../../public/scrollbars.css";
+
+@theme {
+  --font-sans: "DM Sans Variable", sans-serif;
+}
+
+.invitation-credit {
+  background: var(--cn-cream);
+  border-top: 1px solid #ded0c4;
+  padding: 4px 16px;
+  text-align: center;
+}
+.invitation-credit a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  min-height: 44px;
+  color: var(--cn-wine);
+  font: 600 1.15rem/1.2 "Cormorant Garamond Variable", Georgia, serif;
+}
+.invitation-credit a:is(:hover, :focus-visible) { text-decoration: underline; }
